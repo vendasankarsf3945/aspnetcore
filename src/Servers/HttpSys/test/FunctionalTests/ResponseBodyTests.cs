@@ -217,7 +217,7 @@ public class ResponseBodyTests : LoggedTest
             stream.EndWrite(stream.BeginWrite(new byte[10], 0, 10, null, null));
             stream.Write(new byte[10], 0, 10);
             await stream.WriteAsync(new byte[10], 0, 10);
-        }, LoggerFactory))
+        }, configureOptions: options => options.ThrowWriteExceptions = true, loggerFactory: LoggerFactory))
         {
             var response = await SendRequestAsync(address);
             Assert.Equal(200, (int)response.StatusCode);
